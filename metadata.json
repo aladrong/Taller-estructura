@@ -1,0 +1,11 @@
+{
+  "name": "TV Dashboard \u0026 Estructura",
+  "description": "Sistema de gestión de tareas con actualización en tiempo real, roles (Admin, Técnico, TV Dashboard, solo lectura) y modo oscuro elegante.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

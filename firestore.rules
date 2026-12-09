@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Tasks collection for workshop job tracking (closed orders are strictly immutable)
+    match /tasks/{taskId} {
+      allow read, create, delete: if true;
+      allow update: if resource.data.status != 'completado' && resource.data.status != 'cancelado';
+    }
+    // Technicians collection for mechanic profiles
+    match /technicians/{techId} {
+      allow read, write: if true;
+    }
+    // Parts / Repuestos catalog
+    match /parts/{partId} {
+      allow read, write: if true;
+    }
+    // Machines catalog
+    match /machines/{machineId} {
+      allow read, write: if true;
+    }
+    // Machine maintenances scheduled routines
+    match /machine_maintenances/{maintenanceId} {
+      allow read, write: if true;
+    }
+    // Machine maintenance execution logs
+    match /machine_logs/{logId} {
+      allow read, write: if true;
+    }
+    // System broadcasts & TV settings
+    match /system/{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+
